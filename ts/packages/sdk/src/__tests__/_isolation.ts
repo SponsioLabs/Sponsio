@@ -3,9 +3,9 @@
  * (``node --import ./dist/__tests__/_isolation.js --test dist/``).
  *
  * The cloud client falls back to ``~/.sponsio/credentials`` when
- * ``SPONSIO_API_KEY`` is unset, and its default base URL is production.
+ * ``SPONSIO_API_KEY`` is unset, and its default base URL used to be production.
  * A test that deleted the env var to check the no-key path therefore read
- * the developer's real key and uploaded a run to app.sponsio.dev. So every
+ * the developer's real key and uploaded a run to production. So every
  * test process gets an empty HOME of its own, no cloud variables, and a
  * fetch that refuses anything but loopback. A test that needs a cloud
  * stubs ``globalThis.fetch`` itself, as ``evidence.test.ts`` does.

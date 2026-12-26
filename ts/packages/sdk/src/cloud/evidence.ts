@@ -144,7 +144,7 @@ function parseResult(payload: Record<string, unknown>): EvidenceResult {
 export interface EvidenceClientOptions {
   /** Defaults to `SPONSIO_API_KEY`. */
   apiKey?: string;
-  /** Defaults to `SPONSIO_API_URL`, then `https://app.sponsio.dev`. */
+  /** Defaults to `SPONSIO_API_URL`. There is no built-in address. */
   url?: string;
   /** Per-request timeout in milliseconds. */
   timeoutMs?: number;
@@ -160,8 +160,7 @@ export class EvidenceClient {
     // Trailing slashes stripped without a regex. `/\/+$/` backtracks
     // polynomially on a string of many slashes, and the URL comes from
     // an env var, so it is not ours to trust about its own shape.
-    let base =
-      opts.url ?? process.env.SPONSIO_API_URL ?? "https://app.sponsio.dev";
+    const base = opts.url ?? process.env.SPONSIO_API_URL ?? "";
     let end = base.length;
     while (end > 0 && base.charCodeAt(end - 1) === 47) end -= 1;
     this.url = base.slice(0, end);
@@ -179,6 +178,11 @@ export class EvidenceClient {
     if (!this.apiKey) {
       throw new EvidenceError(
         "no API key: set SPONSIO_API_KEY or pass apiKey to EvidenceClient",
+      );
+    }
+    if (!this.url) {
+      throw new EvidenceError(
+        "no API address: set SPONSIO_API_URL or pass url to EvidenceClient",
       );
     }
     const controller = new AbortController();
@@ -253,6 +257,11 @@ export class EvidenceClient {
     if (!this.apiKey) {
       throw new EvidenceError(
         "no API key: set SPONSIO_API_KEY or pass apiKey to EvidenceClient",
+      );
+    }
+    if (!this.url) {
+      throw new EvidenceError(
+        "no API address: set SPONSIO_API_URL or pass url to EvidenceClient",
       );
     }
     const response = await fetch(`${this.url}/v1/evidence/predicates`, {

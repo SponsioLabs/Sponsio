@@ -146,7 +146,7 @@ def _restore_file_unguarded(rel: str, test_id: str) -> str:
 #
 # The snapshot catches writes, not reads. The cloud client falls back to
 # ``~/.sponsio/credentials`` when ``SPONSIO_API_KEY`` is unset and its
-# default endpoint is production, so a test that cleared the variable to
+# default endpoint was production once, so a test that cleared the variable to
 # exercise the no-key path would read the developer's real key and could
 # upload with it. For the whole session HOME is an empty temp dir and the
 # cloud variables are cleared; an audit hook refuses to open the guarded

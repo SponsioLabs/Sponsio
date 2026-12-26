@@ -97,5 +97,5 @@ Replays a packaged unsafe-agent trajectory locally, no API key, no framework SDK
 ## Next
 
 - [Write your first contract](first-contract.md): block an unsafe tool call in 60 seconds.
-- [The hosted console](hosted-console.md): stream a run to app.sponsio.dev and keep the rulebook there.
+- [The hosted console](hosted-console.md): stream a run to your console and keep the rulebook there.
 - [Integrations](../integrations/index.md): plug Sponsio into your framework.

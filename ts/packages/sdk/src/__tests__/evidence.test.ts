@@ -3,7 +3,7 @@
  * so CI exercises the request we build and the answer we parse rather
  * than the service's availability.
  *
- * The wire shapes here were captured from `app.sponsio.dev`, and the
+ * The wire shapes here were captured from the live service, and the
  * verdicts match what `sponsio/cloud/evidence.py` returns for the same
  * calls.
  */
@@ -18,6 +18,7 @@ import {
   needsClarification,
   normalizeInputs,
 } from "../cloud/evidence.js";
+import { CloudClient } from "../cloud/client.js";
 
 const realFetch = globalThis.fetch;
 afterEach(() => {
@@ -142,6 +143,22 @@ test("no key is an error before any request goes out", async () => {
   assert.equal(client.configured, false);
   await assert.rejects(() => client.verify("x"), /SPONSIO_API_KEY/);
   assert.equal(called, false, "a keyless client must not reach the network");
+});
+
+test("no address is an error before any request goes out", async () => {
+  let called = false;
+  globalThis.fetch = (async () => {
+    called = true;
+    return {} as Response;
+  }) as typeof fetch;
+  const evidence = new EvidenceClient({ apiKey: "sk_test" });
+  assert.equal(evidence.url, "");
+  await assert.rejects(() => evidence.verify("x"), /no API address/);
+  await assert.rejects(() => evidence.predicates(), /no API address/);
+  const cloud = new CloudClient({ apiKey: "sk_test" });
+  assert.equal(cloud.base, "");
+  await assert.rejects(() => cloud.pullRulebook("p"), /no API address/);
+  assert.equal(called, false, "a key must not be sent to a service nobody named");
 });
 
 test("a base url with many trailing slashes does not stall", () => {

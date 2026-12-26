@@ -29,9 +29,11 @@ test("the real credentials file is not read", () => {
 
 test("a request to the cloud never leaves the machine", async () => {
   // A key is supplied, so only the network guard stands between this
-  // call and app.sponsio.dev.
-  const client = new CloudClient({ apiKey: "sk-test-not-a-key" });
-  assert.equal(client.base, "https://app.sponsio.dev");
+  // call and the service.
+  const client = new CloudClient({
+    apiKey: "sk-test-not-a-key",
+    baseUrl: "https://cloud.example.com",
+  });
   await assert.rejects(client.pullRulebook("p"), /network disabled in tests/);
 });
 

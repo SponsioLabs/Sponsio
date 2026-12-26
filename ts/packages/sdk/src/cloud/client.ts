@@ -15,7 +15,6 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { readFileSync } from "node:fs";
 
-const DEFAULT_BASE_URL = "https://app.sponsio.dev";
 /**
  * Resolved per call: a path fixed at import ignores a later change of
  * ``HOME``, which is how a test that moved HOME still read the real key.
@@ -82,9 +81,12 @@ function trimSlashes(url: string): string {
   return url.slice(0, end);
 }
 
+/**
+ * ``SPONSIO_API_URL``, or empty. There is no built-in address: a key is
+ * only ever sent to a service the user named.
+ */
 export function baseUrl(): string {
-  const explicit = (process.env.SPONSIO_API_URL ?? "").trim();
-  return trimSlashes(explicit || DEFAULT_BASE_URL);
+  return trimSlashes((process.env.SPONSIO_API_URL ?? "").trim());
 }
 
 export interface PulledRulebook {
@@ -125,6 +127,9 @@ export class CloudClient {
     contentType?: string,
   ): Promise<{ status: number; text: string; headers: Headers }> {
     if (!this.apiKey) throw new CloudError("no API key configured");
+    if (!this.base) {
+      throw new CloudError("no API address: set SPONSIO_API_URL or pass baseUrl");
+    }
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), this.timeoutMs);
     try {
