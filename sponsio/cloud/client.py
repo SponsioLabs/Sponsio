@@ -20,7 +20,9 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-DEFAULT_BASE_URL = "https://app.sponsio.dev"
+NO_ADDRESS = (
+    "no API address: set SPONSIO_API_URL or run `sponsio login --url <address>`"
+)
 DEFAULT_TIMEOUT = 10.0
 # Two retries on transport errors and 5xx. Construction is allowed to block,
 # but not for long: a slow cloud must not become a slow agent start.
@@ -143,12 +145,16 @@ def read_project() -> str | None:
 
 
 def base_url() -> str:
-    """Env var, then the endpoint login saved, then production."""
+    """Env var, then the endpoint login saved, else empty.
+
+    There is no built-in address: a key is only ever sent to a service the
+    user named.
+    """
     explicit = os.environ.get("SPONSIO_API_URL", "").strip()
     if explicit:
         return explicit.rstrip("/")
     saved = read_saved_url()
-    return (saved or DEFAULT_BASE_URL).rstrip("/")
+    return (saved or "").rstrip("/")
 
 
 class CloudClient:
@@ -196,6 +202,8 @@ class CloudClient:
     ) -> tuple[int, bytes, dict[str, str]]:
         if not self.configured:
             raise CloudError("no API key: set SPONSIO_API_KEY or run `sponsio login`")
+        if not self.url:
+            raise CloudError(NO_ADDRESS)
 
         req = urllib.request.Request(f"{self.url}{path}", data=body, method=method)
         req.add_header("Authorization", f"Bearer {self.api_key}")

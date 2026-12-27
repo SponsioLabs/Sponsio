@@ -12,6 +12,16 @@ broke.
 
 ## [Unreleased]
 
+### Changed
+
+- **No built-in cloud address.** The Python and TypeScript SDKs no longer
+  fall back to an address of ours. Name the service with
+  `sponsio login --url <address>` (Python) or `SPONSIO_API_URL`; without
+  one, cloud calls fail with "no API address" and nothing is sent.
+  Enforcement is local and unaffected. A `url=` line that an earlier
+  login saved in `~/.sponsio/credentials` is still used: check it, and
+  log in again with the right address if it is not yours.
+
 ## [0.2.0a21]: 2026-10-25
 
 ### Added

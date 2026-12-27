@@ -80,7 +80,7 @@ sponsio init .              # asks what you use, then writes sponsio.yaml
 
 The wizard auto-detects your framework and prints the right wrap snippet. For manual wiring, see [all supported integrations](docs/integrations/index.md). [OpenClaw users](docs/integrations/openclaw.md) get bundled ClawHavoc and CVE-2026-25253 coverage out of the box. For config reference, observe → enforce flip, and CI wiring, see the [full walkthrough](QUICKSTART.md).
 
-**Watching runs, and sharing a rulebook.** Enforcement is local and needs no account. If you want to see what your agent did, or keep the rulebook somewhere a person reviews it before it arms, [app.sponsio.dev](https://app.sponsio.dev) is the hosted side. One line puts a run on screen:
+**Watching runs, and sharing a rulebook.** Enforcement is local and needs no account. If you want to see what your agent did, or keep the rulebook somewhere a person reviews it before it arms, a Sponsio console is the hosted side. Log in to yours once with `sponsio login --url <its address>`; there is no built-in address. One line then puts a run on screen:
 
 ```python
 import sponsio
@@ -286,7 +286,7 @@ sponsio check --trace trace.json --config sponsio.yaml --agent agent
 ## Next
 
 - [First contract](docs/getting-started/first-contract.md): write your own rule.
-- [The hosted console](docs/getting-started/hosted-console.md): stream a run to app.sponsio.dev, and keep the rulebook where a human reviews it.
+- [The hosted console](docs/getting-started/hosted-console.md): stream a run to your console, and keep the rulebook where a human reviews it.
 - [Integrations](docs/integrations/index.md): plug into LangGraph, CrewAI, OpenAI Agents, and others.
 - [Config reference](docs/reference/config-yaml.md): full `sponsio.yaml` schema.
 - [CLI reference](docs/reference/cli.md): every command and flag.
@@ -429,7 +429,7 @@ Replays a packaged unsafe-agent trajectory locally, no API key, no framework SDK
 ## Next
 
 - [Write your first contract](first-contract.md): block an unsafe tool call in 60 seconds.
-- [The hosted console](hosted-console.md): stream a run to app.sponsio.dev and keep the rulebook there.
+- [The hosted console](hosted-console.md): stream a run to your console and keep the rulebook there.
 - [Integrations](../integrations/index.md): plug Sponsio into your framework.
 
 
@@ -4286,6 +4286,16 @@ broke.
 ---
 
 ## [Unreleased]
+
+### Changed
+
+- **No built-in cloud address.** The Python and TypeScript SDKs no longer
+  fall back to an address of ours. Name the service with
+  `sponsio login --url <address>` (Python) or `SPONSIO_API_URL`; without
+  one, cloud calls fail with "no API address" and nothing is sent.
+  Enforcement is local and unaffected. A `url=` line that an earlier
+  login saved in `~/.sponsio/credentials` is still used: check it, and
+  log in again with the right address if it is not yours.
 
 ## [0.2.0a21]: 2026-10-25
 

@@ -45,16 +45,17 @@ def test_opening_the_real_credentials_file_is_refused():
 
 def test_a_cloud_request_never_leaves_the_machine():
     # A key is supplied, so only the network guard stands between this call
-    # and the production endpoint.
-    client = CloudClient(api_key="sk-test-not-a-key", retries=0)
-    assert client.url == "https://app.sponsio.dev"
+    # and the service.
+    client = CloudClient(
+        api_key="sk-test-not-a-key", url="https://192.0.2.1", retries=0
+    )
     with pytest.raises(CloudError, match="network disabled in tests"):
         client.whoami()
 
 
 def test_a_plain_urlopen_is_refused_too():
     with pytest.raises(urllib.error.URLError, match="network disabled in tests"):
-        urllib.request.urlopen("https://app.sponsio.dev/v1/whoami", timeout=2)
+        urllib.request.urlopen("https://192.0.2.1/v1/whoami", timeout=2)
 
 
 def test_loopback_still_works():

@@ -68,7 +68,7 @@ sponsio init .             # 交互式向导：检测框架、选择 IDE host、
 
 向导会自动检测你的框架并打印对应的接入片段。手动接线见 [docs/integrations/](docs/integrations/index.md)。[OpenClaw 用户](docs/integrations/openclaw.md)开箱即享 ClawHavoc + CVE-2026-25253 覆盖。配置参考、observe → enforce 切换、CI 接线见[完整指引](QUICKSTART.md)。
 
-**看运行,和共享规则书。** 强制执行是本地的,不需要账号。如果你想看你的 agent 到底做了什么,或者想把规则书放在一个"有人审过才生效"的地方,[app.sponsio.dev](https://app.sponsio.dev) 就是托管的那一半。一行代码把一次运行送上屏幕:
+**看运行,和共享规则书。** 强制执行是本地的,不需要账号。如果你想看你的 agent 到底做了什么,或者想把规则书放在一个"有人审过才生效"的地方,Sponsio 控制台就是托管的那一半。先用 `sponsio login --url <控制台地址>` 登录一次(没有内置的默认地址),之后一行代码把一次运行送上屏幕:
 
 ```python
 import sponsio

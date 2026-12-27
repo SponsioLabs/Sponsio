@@ -30,11 +30,11 @@ def _client(url: str | None = None, api_key: str | None = None):
     "--key", "key", help="API key. Omitted means read it from stdin or prompt."
 )
 @click.option(
-    "--url", "url", help="API base URL (default: $SPONSIO_API_URL or app.sponsio.dev)"
+    "--url", "url", help="API base URL (default: $SPONSIO_API_URL, then the saved one)"
 )
 def login(key: str | None, url: str | None) -> None:
     """Save an API key after checking that it works."""
-    from sponsio.cloud.client import CloudError, write_api_key
+    from sponsio.cloud.client import NO_ADDRESS, CloudError, write_api_key
 
     if not key:
         # Piping (`pbpaste | sponsio login`) beats an echoing prompt for a
@@ -47,6 +47,8 @@ def login(key: str | None, url: str | None) -> None:
         raise click.ClickException("no key given")
 
     client = _client(url=url, api_key=key)
+    if not client.url:
+        raise click.ClickException(NO_ADDRESS)
     try:
         identity = client.whoami()
     except CloudError as exc:

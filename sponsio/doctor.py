@@ -1086,7 +1086,7 @@ def check_cloud() -> CheckResult:
     No key is ``skip``, not ``fail``. Running fully local is the default
     mode, not a broken setup.
     """
-    from sponsio.cloud.client import CloudClient, CloudError
+    from sponsio.cloud.client import NO_ADDRESS, CloudClient, CloudError
 
     client = CloudClient()
     if not client.configured:
@@ -1095,6 +1095,14 @@ def check_cloud() -> CheckResult:
             "skip",
             "no API key — enforcement runs fully local (set SPONSIO_API_KEY "
             "or run `sponsio login` to use a hosted rulebook)",
+        )
+
+    if not client.url:
+        return CheckResult(
+            "Cloud",
+            "warn",
+            f"{NO_ADDRESS} — `sponsio://` configs will fall back to a cached or "
+            f"local rulebook",
         )
 
     try:

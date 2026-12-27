@@ -1,12 +1,12 @@
 ---
 title: The hosted console
-description: Connect an agent to app.sponsio.dev. Stream its runs, keep its rulebook in the cloud, and pull the reviewed version back.
+description: Connect an agent to a Sponsio console. Stream its runs, keep its rulebook in the cloud, and pull the reviewed version back.
 ---
 
 # The hosted console
 
 Everything else in these docs runs on your machine with no account. This
-page is the other half: streaming a run to [app.sponsio.dev](https://app.sponsio.dev)
+page is the other half: streaming a run to a Sponsio console
 so you can see what crossed the boundary, and keeping the rulebook there
 so a human reviews a rule before it arms.
 
@@ -18,14 +18,17 @@ unaffected.
 
 ## 1. Sign in
 
-Create a key in the console under **Setup**, then:
+You need the address of your console and a key, created there under
+**Setup**. Then:
 
 ```bash
-sponsio login --key sk_sp_v1_...
+sponsio login --url https://<your console> --key sk_sp_v1_...
 ```
 
-It checks the key before saving it to `~/.sponsio/credentials` (mode
-0600) and prints the projects it can reach.
+It checks the key before saving it, with the address, to
+`~/.sponsio/credentials` (mode 0600) and prints the projects it can reach.
+There is no built-in address: until you name one, nothing is sent. The
+TypeScript SDK reads the address from `SPONSIO_API_URL` only.
 
 Confirm what you are pointed at:
 
@@ -35,8 +38,8 @@ sponsio doctor
 
 The **Cloud** row names the endpoint, the tenant, and every agent that
 has a rulebook. If it shows a URL you did not expect, a
-previous `sponsio login --url ...` is still stored and outranks the
-default. Log in again with the right `--url`.
+previous `sponsio login --url ...` is still stored. Log in again with the
+right `--url`.
 
 Prefer environment variables in CI: `SPONSIO_API_KEY` and
 `SPONSIO_API_URL` are read the same way and need no credentials file.
@@ -178,7 +181,7 @@ and the run records which version it enforced.
 ## The loop
 
 ```
-sponsio login              →  sign in once
+sponsio login --url ...    →  sign in once
 sponsio.bridge.attach()    →  runs appear under Sessions
 sponsio push sponsio.yaml  →  rulebook uploaded as a draft
 (console: Rulebook)        →  a human reviews and publishes

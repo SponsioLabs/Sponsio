@@ -396,3 +396,33 @@ def test_a_failed_signature_write_is_an_error_not_a_traceback(
     result = runner.invoke(cli, ["pull", "alpha", "-o", str(out)])
     assert result.exit_code != 0
     assert "could not write" in result.output
+
+
+def test_a_key_is_not_sent_to_an_address_nobody_named(runner, monkeypatch):
+    """There is no built-in address: login, a pull and doctor say so, and no
+    request is made."""
+    import urllib.request
+
+    from sponsio.cloud.client import CloudClient, credentials_path
+    from sponsio.doctor import check_cloud
+
+    monkeypatch.setenv("SPONSIO_API_KEY", "sk-test-not-a-key")
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("a request was made")
+
+    monkeypatch.setattr(urllib.request, "urlopen", refuse)
+
+    assert CloudClient().url == ""
+    with pytest.raises(CloudError, match="no API address"):
+        CloudClient().whoami()
+
+    result = runner.invoke(cli, ["login", "--key", "sk-test-not-a-key"])
+    assert result.exit_code != 0 and "no API address" in result.output
+    assert not credentials_path().exists()
+
+    result = runner.invoke(cli, ["pull"])
+    assert result.exit_code != 0 and "no API address" in result.output
+
+    check = check_cloud()
+    assert check.status == "warn" and "no API address" in check.detail
