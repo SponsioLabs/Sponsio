@@ -29,7 +29,7 @@ Sponsio はエージェントがツールを呼ぶ前に、その呼び出しを
 
 > **エージェント契約** とは、エージェントのすべてのアクションでチェックされるランタイムルールであり、[形式手法に裏打ちされています](docs/concepts/formal-methods.md)。
 
-> **v0.2.0a21 alpha リリース。** `pip install --pre sponsio`。Sponsio をエージェントの手の届かない場所に置けるようになりました。`sudo sponsio install --system`（Tier 2）はデーモンを専用ユーザーで動かし、フックは root 所有になります。`sponsio run --sandbox`（Tier 3）はエージェントをサンドボックスで起動し、外への経路は Sponsio が判定するエグレスプロキシだけで、MCP サーバーは Sponsio のゲートウェイの背後に置かれます。デーモン群は Sponsio Cloud と連携でき、ルールブックの署名、コンソールで人が決めるルール変更、クラウドが検証する監査チェーンが使えます。`sponsio doctor --tier` でそのマシンがどの Tier にあるかを確認できます（[脅威モデル](docs/concepts/threat-model.md)）。詳細は[リリースノート](https://github.com/SponsioLabs/Sponsio/releases/tag/v0.2.0a21)を参照してください。TypeScript `@sponsio/sdk` は変更なしで `0.2.0-alpha.10` のままです。
+> **v0.2.0a22 alpha リリース。** `pip install --pre sponsio`。SDK に組み込みのクラウドアドレスはなくなりました。接続先は `sponsio login --url` または `SPONSIO_API_URL` で指定します。ルールの判定は引き続きローカルで行われます。v0.2.0a21 からは、Sponsio をエージェントの手の届かない場所に置けます。`sudo sponsio install --system`（Tier 2）はデーモンを専用ユーザーで動かし、フックは root 所有になります。`sponsio run --sandbox`（Tier 3）はエージェントをサンドボックスで起動し、外への経路は Sponsio が判定するエグレスプロキシだけで、MCP サーバーは Sponsio のゲートウェイの背後に置かれます。デーモン群は Sponsio Cloud と連携でき、ルールブックの署名、コンソールで人が決めるルール変更、クラウドが検証する監査チェーンが使えます。`sponsio doctor --tier` でそのマシンがどの Tier にあるかを確認できます（[脅威モデル](docs/concepts/threat-model.md)）。詳細は[リリースノート](https://github.com/SponsioLabs/Sponsio/releases/tag/v0.2.0a22)を参照してください。TypeScript `@sponsio/sdk` は `0.2.0-alpha.11` です。
 
 ---
 
