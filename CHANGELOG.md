@@ -12,6 +12,10 @@ broke.
 
 ## [Unreleased]
 
+## [0.2.0a22]: 2026-12-26
+
+`@sponsio/sdk` 0.2.0-alpha.11 carries the same change.
+
 ### Changed
 
 - **No built-in cloud address.** The Python and TypeScript SDKs no longer

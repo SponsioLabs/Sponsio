@@ -41,7 +41,7 @@ Sponsio checks an agent's tool calls before they run. A rule can look at what al
 
 > An **agent contract** is a runtime rule that is checked at every agent action, [backed by formal methods](docs/concepts/formal-methods.md).
 
-> **v0.2.0a21 alpha is out.** `pip install --pre sponsio`. Sponsio can now sit outside the agent's reach: `sudo sponsio install --system` (Tier 2) runs the daemon as its own user behind root-owned hooks, and `sponsio run --sandbox` (Tier 3) starts the agent in a sandbox whose only route out is an egress proxy Sponsio decides, with MCP servers behind Sponsio's gateway. A fleet of daemons can pair with Sponsio Cloud: signed rulebooks, rule changes decided by a person in the console, and an audit chain the cloud checks. `sponsio doctor --tier` says which tier your machine is at ([threat model](docs/concepts/threat-model.md)); see the [release notes](https://github.com/SponsioLabs/Sponsio/releases/tag/v0.2.0a21). TypeScript `@sponsio/sdk` is unchanged at `0.2.0-alpha.10`.
+> **v0.2.0a22 alpha is out.** `pip install --pre sponsio`. The SDKs no longer have a built-in cloud address: name your service with `sponsio login --url` or `SPONSIO_API_URL`; enforcement stays local. Since v0.2.0a21, Sponsio can sit outside the agent's reach: `sudo sponsio install --system` (Tier 2) runs the daemon as its own user behind root-owned hooks, and `sponsio run --sandbox` (Tier 3) starts the agent in a sandbox whose only route out is an egress proxy Sponsio decides, with MCP servers behind Sponsio's gateway. A fleet of daemons can pair with Sponsio Cloud: signed rulebooks, rule changes decided by a person in the console, and an audit chain the cloud checks. `sponsio doctor --tier` says which tier your machine is at ([threat model](docs/concepts/threat-model.md)); see the [release notes](https://github.com/SponsioLabs/Sponsio/releases/tag/v0.2.0a22). TypeScript `@sponsio/sdk` is at `0.2.0-alpha.11`.
 
 ---
 
@@ -4286,6 +4286,10 @@ broke.
 ---
 
 ## [Unreleased]
+
+## [0.2.0a22]: 2026-12-26
+
+`@sponsio/sdk` 0.2.0-alpha.11 carries the same change.
 
 ### Changed
 
